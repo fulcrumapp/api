@@ -2914,7 +2914,7 @@
       },
       "PhotoFastFillSettingsRequest": {
         "type": "object",
-        "description": "Optional saved Photo FastFill configuration. Requests may use `generic` or `text_extraction`. Depending on availability, a `text_extraction` request may be saved as `generic`, retain an existing mode, or be rejected.",
+        "description": "Optional saved Photo FastFill configuration. Requests may use `generic` or `text_extraction`. Depending on availability, a `text_extraction` request may be saved as `generic`, retain an existing mode, or be rejected.\n\nOn form updates, previously saved, in-scope targets are removed if deleted or separated from the photo field's repeatable scope. If this removes the last submitted target, `fastfill_settings` is removed. When settings are absent after a removal, an unchanged legacy `ai_prompt` may also be cleared. Removal notices appear only in the App Editor; deselecting a target in the same scope does not create one. Other invalid keys and empty `target_fields` remain subject to validation (HTTP 422).",
         "required": [
           "target_fields",
           "type"
@@ -7725,7 +7725,7 @@
       },
       "put": {
         "summary": "Update Form",
-        "description": "",
+        "description": "Update an existing form. Fetch the form first, make your changes, and submit the updated `form` object with its name and elements. Include all existing elements you want to keep: elements omitted from the submitted list are removed. The response returns the updated form, or validation errors if the update is invalid.",
         "operationId": "forms-update",
         "parameters": [
           {
