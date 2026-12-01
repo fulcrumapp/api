@@ -1,6 +1,6 @@
 ---
-title: POST GraphQL Query
-excerpt: Execute a read-only GraphQL query via HTTP POST using JSON or raw application/graphql payloads.
+title: POST GraphQL Query (Labs)
+excerpt: Fulcrum Labs preview — execute a read-only GraphQL query via HTTP POST using JSON or raw application/graphql payloads.
 api:
   file: graphql-api.json
   operationId: graphql-post

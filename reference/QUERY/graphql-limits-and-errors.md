@@ -1,6 +1,6 @@
 ---
-title: GraphQL Limits & Errors
-excerpt: Rate limits, query depth/alias/complexity budgets, pagination caps, statement timeouts, HTTP status codes, and GraphQL error codes.
+title: GraphQL Limits & Errors (Labs)
+excerpt: Fulcrum Labs preview — rate limits, query depth/alias/complexity budgets, pagination caps, statement timeouts, HTTP status codes, and GraphQL error codes.
 deprecated: false
 hidden: false
 metadata:

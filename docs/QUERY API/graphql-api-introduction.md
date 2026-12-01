@@ -1,6 +1,6 @@
 ---
-title: GraphQL Query API
-excerpt: Query records, projects, repeatables, linked records, media, and system metadata in a single typed GraphQL request with membership-scoped schema introspection.
+title: GraphQL Query API (Labs)
+excerpt: Fulcrum Labs preview — query records, projects, repeatables, linked records, media, and system metadata in a single typed GraphQL request with membership-scoped schema introspection.
 deprecated: false
 hidden: false
 metadata:
@@ -10,6 +10,10 @@ metadata:
 next:
   description: ''
 ---
+
+> 🚧 Status: Fulcrum Labs
+>
+> The GraphQL Query API is a **Fulcrum Labs** feature—open to try for early feedback, not yet generally available (GA) or officially supported. Expect rough edges and potential breaking changes as we iterate, and test outside production workflows. The current v1 release is **read-only** (`query` operations only; mutations and subscriptions are rejected with `OPERATION_NOT_SUPPORTED`). Share feedback with our product team at [product@fulcrumapp.com](mailto:product@fulcrumapp.com).
 
 ## What is the GraphQL Query API?
 
@@ -70,11 +74,7 @@ Unlike REST endpoints under `/api/v2`, the GraphQL endpoint is mounted at `/quer
 - **`POST /query/graphql` (`Content-Type: application/graphql`)**: Raw GraphQL query string in the request body; optional `variables` (JSON-encoded object) and `operationName` may be passed as query parameters.
 - **`GET /query/graphql`**: Query parameters `?query=...&variables=<json>&operationName=...`.
 
-Maximum request payload size is **1 MB**.
-
-> 🚧 Read-only v1 scope
->
-> The GraphQL Query API is currently read-only (`query` operations only). `mutation` and `subscription` operations are rejected with `400 Bad Request` (`OPERATION_NOT_SUPPORTED`). Read-write GraphQL mutations are planned separately.
+Maximum request payload size is **1 MB**. Only read-only `query` operations are supported in this Labs release; `mutation` and `subscription` operations are rejected with `400 Bad Request` (`OPERATION_NOT_SUPPORTED`). Read-write mutations are planned separately.
 
 ## Authentication, Permissions, and Security
 

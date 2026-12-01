@@ -1,6 +1,6 @@
 ---
-title: GraphQL Schema & Filtering
-excerpt: Dynamic identifier naming rules, all 20 system tables, custom scalars, unified repeatable and linked-record edges, filter operators, and sort directions.
+title: GraphQL Schema & Filtering (Labs)
+excerpt: Fulcrum Labs preview — dynamic identifier naming rules, all 20 system tables, custom scalars, unified repeatable and linked-record edges, filter operators, and sort directions.
 deprecated: false
 hidden: false
 metadata:

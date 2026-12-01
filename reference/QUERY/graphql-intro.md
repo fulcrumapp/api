@@ -1,6 +1,6 @@
 ---
-title: GraphQL Query API
-excerpt: Read-only GraphQL Query API endpoint overview, regional URLs, HTTP transport formats, authentication, and security parity with the SQL Query API.
+title: GraphQL Query API (Labs)
+excerpt: Fulcrum Labs preview — read-only GraphQL Query API endpoint overview, regional URLs, HTTP transport formats, authentication, and security parity with the SQL Query API.
 deprecated: false
 hidden: false
 metadata:
@@ -10,6 +10,10 @@ metadata:
 next:
   description: ''
 ---
+
+> 🚧 Status: Fulcrum Labs
+>
+> The GraphQL Query API is a **Fulcrum Labs** feature—open to try for early feedback, not yet generally available (GA) or officially supported. Expect rough edges and potential breaking changes as we iterate, and test outside production workflows. The current v1 release is **read-only** (`query` operations only; mutations and subscriptions are rejected with `OPERATION_NOT_SUPPORTED`). Share feedback with our product team at [product@fulcrumapp.com](mailto:product@fulcrumapp.com).
 
 The Fulcrum GraphQL Query API exposes a read-only, strongly typed GraphQL endpoint backed by a dynamically synthesized, membership-scoped schema for your organization. It lets you query form records, projects, changesets, repeatables, cross-form linked records, lazily signed media URLs, GeoJSON geometries, and all 20 system tables in a single request.
 

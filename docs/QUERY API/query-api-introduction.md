@@ -19,7 +19,7 @@ For the endpoint reference, supported functions, and request details, see the [Q
 
 > 📘 Looking for GraphQL?
 >
-> Fulcrum also offers the [GraphQL Query API](/docs/graphql-api-introduction) (`/query/graphql`) with a membership-scoped dynamic schema, single-request traversal across repeatables and linked records, typed spatial/attribute filtering, and runtime introspection for modern apps and AI agents.
+> Fulcrum also offers the [GraphQL Query API (Labs)](/docs/graphql-api-introduction) (`/query/graphql`) as a **Fulcrum Labs** preview, featuring a membership-scoped dynamic schema, single-request traversal across repeatables and linked records, typed spatial/attribute filtering, and runtime introspection for modern apps and AI agents.
 
 ### Use Cases
 

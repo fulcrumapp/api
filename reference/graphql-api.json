@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Fulcrum GraphQL Query API",
+    "title": "Fulcrum GraphQL Query API (Labs)",
     "version": "1.0.0",
-    "description": "Read-only GraphQL Query API for querying Fulcrum forms, records, repeatables, linked records, media, and system tables with a dynamically synthesized, membership-scoped schema."
+    "description": "Fulcrum Labs preview (not yet GA or officially supported; expect rough edges and potential breaking changes, and test outside production workflows). Read-only v1 GraphQL Query API for querying Fulcrum forms, records, repeatables, linked records, media, and system tables with a dynamically synthesized, membership-scoped schema. Send feedback to product@fulcrumapp.com."
   },
   "servers": [
     {
@@ -231,8 +231,8 @@
   "paths": {
     "/query/graphql": {
       "post": {
-        "summary": "Execute a GraphQL Query (POST)",
-        "description": "Execute a read-only GraphQL query against your organization's membership-scoped dynamic schema. Accepts either `application/json` (recommended) or raw `application/graphql` request bodies up to 1 MB. Credentials must be provided via the `X-ApiToken` header (query-string `?token=` and share tokens are rejected).",
+        "summary": "Execute a GraphQL Query (POST) — Labs",
+        "description": "**Fulcrum Labs preview** (open to try for feedback; not yet GA or officially supported; test outside production workflows). Execute a read-only GraphQL query against your organization's membership-scoped dynamic schema. Accepts either `application/json` (recommended) or raw `application/graphql` request bodies up to 1 MB. Credentials must be provided via the `X-ApiToken` header (query-string `?token=` and share tokens are rejected).",
         "operationId": "graphql-post",
         "parameters": [
           {
@@ -373,8 +373,8 @@
         }
       },
       "get": {
-        "summary": "Execute a GraphQL Query (GET)",
-        "description": "Execute a read-only GraphQL query using URL query parameters. Best suited for short queries or introspection requests; prefer `POST /query/graphql` for larger documents or variables. Credentials must be provided via the `X-ApiToken` header (query-string `?token=` is rejected with `401 Unauthorized`).",
+        "summary": "Execute a GraphQL Query (GET) — Labs",
+        "description": "**Fulcrum Labs preview** (open to try for feedback; not yet GA or officially supported; test outside production workflows). Execute a read-only GraphQL query using URL query parameters. Best suited for short queries or introspection requests; prefer `POST /query/graphql` for larger documents or variables. Credentials must be provided via the `X-ApiToken` header (query-string `?token=` is rejected with `401 Unauthorized`).",
         "operationId": "graphql-get",
         "parameters": [
           {

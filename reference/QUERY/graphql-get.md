@@ -1,6 +1,6 @@
 ---
-title: GET GraphQL Query
-excerpt: Execute a read-only GraphQL query via HTTP GET with URL query parameters and X-ApiToken header authentication.
+title: GET GraphQL Query (Labs)
+excerpt: Fulcrum Labs preview — execute a read-only GraphQL query via HTTP GET with URL query parameters and X-ApiToken header authentication.
 api:
   file: graphql-api.json
   operationId: graphql-get
