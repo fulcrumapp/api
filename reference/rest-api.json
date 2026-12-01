@@ -7725,7 +7725,7 @@
       },
       "put": {
         "summary": "Update Form",
-        "description": "",
+        "description": "On update, previously saved Photo FastFill targets that shared the photo field's repeatable scope are removed from its target list if they are deleted or separated from the photo field by a repeatable scope change. If pruning removes the last submitted target, the submitted `fastfill_settings` is removed. When settings are absent after such a removal, an unchanged legacy `ai_prompt` may also be cleared; a changed prompt may be used to configure targets. Removal notices are shown in the App Editor, not returned in Forms API responses. Intentionally deselecting a target that remains in the same scope does not generate a notice. Other invalid target keys and explicitly empty `target_fields` arrays remain subject to normal validation, which can return HTTP 422.",
         "operationId": "forms-update",
         "parameters": [
           {
