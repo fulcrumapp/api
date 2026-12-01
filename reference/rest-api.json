@@ -2914,7 +2914,7 @@
       },
       "PhotoFastFillSettingsRequest": {
         "type": "object",
-        "description": "Optional saved Photo FastFill configuration. Requests may use `generic` or `text_extraction`. Depending on availability, a `text_extraction` request may be saved as `generic`, retain an existing mode, or be rejected.",
+        "description": "Optional saved Photo FastFill configuration. Requests may use `generic` or `text_extraction`. Depending on availability, a `text_extraction` request may be saved as `generic`, retain an existing mode, or be rejected.\n\nWhen a form update deletes a previously saved target or moves either field so the target and photo field no longer share a repeatable scope, the target is removed. This applies to targets that were in the same scope as the photo field before the update. If this removes the last target in the submitted `fastfill_settings`, the settings are removed. If no settings remain after a target is removed, an unchanged legacy `ai_prompt` may also be cleared; a changed prompt may be used to configure targets.\n\nThe App Editor shows a removal notice, but Forms API responses do not include it. Deselecting a target that remains in the same scope does not create a notice. Other invalid target keys and explicitly empty `target_fields` arrays remain subject to validation and may result in HTTP 422.",
         "required": [
           "target_fields",
           "type"
@@ -7725,7 +7725,7 @@
       },
       "put": {
         "summary": "Update Form",
-        "description": "When you update a form, a saved Photo FastFill target is removed from its photo field if you delete the target or move either field so they are in different repeatable scopes. This applies to targets that were in the same scope as the photo field before the update.\n\n- If this removes the last target in the submitted `fastfill_settings`, the settings are removed.\n- If no settings remain after a target is removed, an unchanged legacy `ai_prompt` may also be cleared. A changed prompt may be used to configure targets.\n- The App Editor shows a removal notice, but Forms API responses do not include it. Deselecting a target that remains in the same scope does not create a notice.\n- Other invalid target keys and explicitly empty `target_fields` arrays are still subject to validation and may result in HTTP 422.",
+        "description": "Update an existing form. Fetch the form first, make your changes, and submit the updated `form` object with its name and elements. Include all existing elements you want to keep: elements omitted from the submitted list are removed. The response returns the updated form, or validation errors if the update is invalid.",
         "operationId": "forms-update",
         "parameters": [
           {
