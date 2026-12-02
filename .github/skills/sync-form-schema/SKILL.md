@@ -185,7 +185,3 @@ gh pr create \
 - **Recursive refs**: `FormSectionElement` and `FormRepeatableElement` reference `FormElement` for their `elements` arrays — this is intentional and valid
 - **Nullable**: Properties that can be null in the API response should include `"nullable": true`
 - **Descriptions**: Every property should have a `"description"` explaining its purpose
-
-## Critical Rules (from AGENTS.md)
-
-- **All schemas must be in `components.schemas`** — no inline anonymous schemas in endpoints
