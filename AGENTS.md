@@ -1,5 +1,7 @@
 # Agent Instructions for API Documentation
 
+Describe customer-facing API access through observable availability and response behavior, keeping GA rollout and feature-flag details private.
+
 ## Critical Rules for Working with OpenAPI and JSON Schema Files
 
 ### ALWAYS Validate After Changes
