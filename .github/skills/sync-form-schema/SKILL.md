@@ -188,6 +188,5 @@ gh pr create \
 
 ## Critical Rules (from AGENTS.md)
 
-- **Never use external `$ref` files** — ReadMe won't render them
 - **Never add RAW_BODY properties** — anti-pattern
 - **All schemas must be in `components.schemas`** — no inline anonymous schemas in endpoints
