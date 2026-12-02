@@ -97,7 +97,6 @@ printf "\n6. VS Code Errors:\n" && echo "Run get_errors() to check"
 
 - **All schemas inline**: Define ALL reusable schemas under `components.schemas` in `rest-api.json`
 - **Schema naming**: Use PascalCase for schema names (e.g., `ReportTemplateRequest`, `RecordRequest`)
-- **Schema references**: Use internal JSON pointers: `"$ref": "#/components/schemas/SchemaName"`
 - **No external files**: ReadMe sync does NOT support external `.json` schema files
 - **Why inline?**: ReadMe's documentation renderer cannot resolve external file references
   - External refs like `./components/schemas/SchemaName.json` will render as "SCHEMA_NAME_OBJECT"
