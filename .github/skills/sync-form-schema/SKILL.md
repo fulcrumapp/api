@@ -182,13 +182,6 @@ gh pr create \
 
 - **Naming**: `Form{TypeName}Element` for element schemas (PascalCase matching the type string)
 - **Structure**: All typed elements use `allOf: [{ "$ref": "#/components/schemas/FormBaseElement" }, { type: object, properties: { type: { enum: ["TypeName"] }, ...extra props } }]`
-- **References**: Internal only — `"$ref": "#/components/schemas/SchemaName"`
 - **Recursive refs**: `FormSectionElement` and `FormRepeatableElement` reference `FormElement` for their `elements` arrays — this is intentional and valid
 - **Nullable**: Properties that can be null in the API response should include `"nullable": true`
 - **Descriptions**: Every property should have a `"description"` explaining its purpose
-
-## Critical Rules (from AGENTS.md)
-
-- **Never use external `$ref` files** — ReadMe won't render them
-- **Never add RAW_BODY properties** — anti-pattern
-- **All schemas must be in `components.schemas`** — no inline anonymous schemas in endpoints

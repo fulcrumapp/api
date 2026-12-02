@@ -1,5 +1,7 @@
 # Agent Instructions for API Documentation
 
+Describe customer-facing API access through observable availability and response behavior, keeping GA rollout and feature-flag details private.
+
 ## Critical Rules for Working with OpenAPI and JSON Schema Files
 
 ### ALWAYS Validate After Changes
@@ -95,7 +97,6 @@ printf "\n6. VS Code Errors:\n" && echo "Run get_errors() to check"
 
 - **All schemas inline**: Define ALL reusable schemas under `components.schemas` in `rest-api.json`
 - **Schema naming**: Use PascalCase for schema names (e.g., `ReportTemplateRequest`, `RecordRequest`)
-- **Schema references**: Use internal JSON pointers: `"$ref": "#/components/schemas/SchemaName"`
 - **No external files**: ReadMe sync does NOT support external `.json` schema files
 - **Why inline?**: ReadMe's documentation renderer cannot resolve external file references
   - External refs like `./components/schemas/SchemaName.json` will render as "SCHEMA_NAME_OBJECT"
@@ -200,7 +201,7 @@ Run comprehensive validation on reference/rest-api.json using multiple validatio
 - RAW_BODY anti-pattern search
 - External schema reference count
 - Schema file verification
-- File size metrics and reduction tracking
+- File size metrics
 
 **Usage in Copilot Chat:**
 
