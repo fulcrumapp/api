@@ -2859,7 +2859,7 @@
         ]
       },
       "FormPhotoFieldElement": {
-        "description": "A photo capture field. Stores one or more photos per record.",
+        "description": "A photo capture field. Stores one or more photos per record. The example uses Fill any field (`generic`).",
         "examples": [
           {
             "type": "PhotoField",
@@ -2936,7 +2936,7 @@
               "generic",
               "text_extraction"
             ],
-            "description": "Requested Photo FastFill processing mode. The saved mode may differ from the requested mode."
+            "description": "Requested Photo FastFill processing mode: `generic` is Fill any field, and `text_extraction` is Extract text. Use these API values rather than the display names. The saved mode may differ from the requested mode."
           }
         }
       },
@@ -2965,7 +2965,7 @@
               "text_extraction",
               "off"
             ],
-            "description": "Photo FastFill mode returned for the form. If Photo FastFill is available but text extraction is unavailable, a saved `text_extraction` mode may be returned as `generic` without changing the saved setting. If Photo FastFill is unavailable, the mode is `off`."
+            "description": "Photo FastFill mode returned for the form: `generic` is Fill any field, and `text_extraction` is Extract text. If Photo FastFill is available but Extract text is unavailable, a saved `text_extraction` mode may be returned as `generic` without changing the saved setting. If Photo FastFill is unavailable, the mode is `off`."
           }
         }
       },
