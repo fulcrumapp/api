@@ -29,7 +29,7 @@ query ParksWithRepeatablesAndLinks($citySearch: String!) {
       ]
     }
     orderBy: [{ park_name: ASC_NULLS_LAST }]
-    limit: 20
+    limit: 5
   ) {
     _record_id
     park_name
@@ -46,12 +46,12 @@ query ParksWithRepeatablesAndLinks($citySearch: String!) {
     park_features(
       where: { condition: { _eq: "needs_repair" } }
       orderBy: [{ feature_name: ASC }]
-      limit: 10
+      limit: 5
     ) {
       _child_record_id
       feature_name
       condition
-      maintenance_logs(limit: 5) {
+      maintenance_logs(limit: 3) {
         _child_record_id
         logged_date
         notes
@@ -61,7 +61,7 @@ query ParksWithRepeatablesAndLinks($citySearch: String!) {
       count
     }
     # Cross-form linked records — identical traversal syntax
-    city_link(limit: 5) {
+    city_link(limit: 3) {
       _record_id
       city_name
       state

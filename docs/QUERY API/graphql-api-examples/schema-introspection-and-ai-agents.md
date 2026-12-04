@@ -25,7 +25,12 @@ query DiscoverRootFields {
             kind
             name
             ofType {
+              kind
               name
+              ofType {
+                kind
+                name
+              }
             }
           }
         }
@@ -55,7 +60,16 @@ query InspectType($typeName: String!) {
           kind
           name
           ofType {
+            kind
             name
+            ofType {
+              kind
+              name
+              ofType {
+                kind
+                name
+              }
+            }
           }
         }
       }
@@ -66,7 +80,12 @@ query InspectType($typeName: String!) {
           kind
           name
           ofType {
+            kind
             name
+            ofType {
+              kind
+              name
+            }
           }
         }
       }

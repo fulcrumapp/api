@@ -77,13 +77,13 @@ Just like in the SQL Query API, you can query `tables` and `columns` (scoped str
 
 ```graphql
 query AuthorizedTablesAndColumns($formId: String!) {
-  tables(limit: 100) {
+  tables(limit: 50) {
     name
     type
     parent
     form_id
   }
-  columns(where: { form_id: { _eq: $formId } }, limit: 200) {
+  columns(where: { form_id: { _eq: $formId } }, limit: 50) {
     table_name
     name
     type
