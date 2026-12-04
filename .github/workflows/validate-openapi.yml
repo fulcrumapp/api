@@ -5,12 +5,14 @@ on:
     paths:
       - '.github/workflows/validate-openapi.yml'
       - 'reference/rest-api.json'
+      - 'reference/graphql-api.json'
   push:
     branches:
       - v2
     paths:
       - '.github/workflows/validate-openapi.yml'
       - 'reference/rest-api.json'
+      - 'reference/graphql-api.json'
 
 permissions:
   contents: read
@@ -33,37 +35,45 @@ jobs:
         run: |
           node -e "
             const fs = require('fs');
-            try {
-              JSON.parse(fs.readFileSync('rest-api.json', 'utf-8'));
-              console.log('✅ Valid JSON');
-            } catch (e) {
-              console.error('❌ Invalid JSON:', e.message);
-              process.exit(1);
+            for (const file of ['rest-api.json', 'graphql-api.json']) {
+              try {
+                JSON.parse(fs.readFileSync(file, 'utf-8'));
+                console.log('✅ Valid JSON:', file);
+              } catch (e) {
+                console.error('❌ Invalid JSON in', file + ':', e.message);
+                process.exit(1);
+              }
             }
           "
 
       - name: Check for RAW_BODY anti-patterns
         working-directory: reference
         run: |
-          count=$(grep -c "RAW_BODY" rest-api.json || true)
-          if [ "$count" -gt 0 ]; then
-            echo "❌ Found $count RAW_BODY anti-pattern(s) in rest-api.json"
-            grep -n "RAW_BODY" rest-api.json
-            exit 1
-          fi
-          echo "✅ No RAW_BODY anti-patterns found"
+          for file in rest-api.json graphql-api.json; do
+            count=$(grep -c "RAW_BODY" "$file" || true)
+            if [ "$count" -gt 0 ]; then
+              echo "❌ Found $count RAW_BODY anti-pattern(s) in $file"
+              grep -n "RAW_BODY" "$file"
+              exit 1
+            fi
+            echo "✅ No RAW_BODY anti-patterns found in $file"
+          done
 
       - name: Check for external schema references
         working-directory: reference
         run: |
-          count=$(grep -cF '"./components/schemas' rest-api.json || true)
-          if [ "$count" -gt 0 ]; then
-            echo "❌ Found $count external \$ref path(s) — ReadMe does not support external file references"
-            grep -nF '"./components/schemas' rest-api.json
-            exit 1
-          fi
-          echo "✅ No external \$ref paths found"
+          for file in rest-api.json graphql-api.json; do
+            count=$(grep -cF '"./components/schemas' "$file" || true)
+            if [ "$count" -gt 0 ]; then
+              echo "❌ Found $count external \$ref path(s) in $file — ReadMe does not support external file references"
+              grep -nF '"./components/schemas' "$file"
+              exit 1
+            fi
+            echo "✅ No external \$ref paths found in $file"
+          done
 
       - name: Validate OpenAPI spec (rdme)
         working-directory: reference
-        run: npx --yes rdme openapi validate rest-api.json
+        run: |
+          npx --yes rdme openapi validate rest-api.json
+          npx --yes rdme openapi validate graphql-api.json
