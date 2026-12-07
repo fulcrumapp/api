@@ -5230,6 +5230,38 @@
             ],
             "description": "The type of the report template"
           },
+          "readonly": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Whether the report template's content is protected from updates. Its status can still be changed, and the template can be deleted."
+          },
+          "plugin_source": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "readOnly": true,
+            "description": "Verified plugin provenance, or null when complete provenance is unavailable.",
+            "required": [
+              "plugin_name",
+              "declaration_name",
+              "revision"
+            ],
+            "properties": {
+              "plugin_name": {
+                "type": "string",
+                "description": "Name of the source plugin."
+              },
+              "declaration_name": {
+                "type": "string",
+                "description": "Name of the report declaration in the plugin."
+              },
+              "revision": {
+                "type": "string",
+                "description": "Revision of the installed plugin report definition."
+              }
+            }
+          },
           "form_id": {
             "type": [
               "string",
@@ -15357,7 +15389,7 @@
       },
       "post": {
         "summary": "Create a report template",
-        "description": "",
+        "description": "Protection and plugin provenance are assigned by the server; client-supplied protection and provenance fields are ignored. Creating a copy produces an editable template without plugin provenance.",
         "operationId": "create-report-template",
         "requestBody": {
           "content": {
@@ -15461,7 +15493,7 @@
       },
       "put": {
         "summary": "Update Report Template",
-        "description": "",
+        "description": "A read-only report template permits a status-only update or a full update that leaves protected content unchanged. Attempts to change protected content are rejected with HTTP 403, including any status change in the same request. Client-supplied protection and plugin provenance fields are ignored.",
         "operationId": "update-report-template",
         "parameters": [
           {
@@ -15478,7 +15510,35 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ReportTemplateRequest"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ReportTemplateRequest"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "report_template"
+                    ],
+                    "properties": {
+                      "report_template": {
+                        "type": "object",
+                        "description": "Update the status of a read-only template. Any supplied protected content must be unchanged.",
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "inactive"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -15503,6 +15563,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "Access denied, including attempts to change protected content on a read-only report template."
           },
           "422": {
             "description": "Unprocessable Entity – validation error"
