@@ -15507,6 +15507,12 @@
                               "active",
                               "inactive"
                             ]
+                          },
+                          "readonly": {
+                            "description": "Ignored if supplied; protection is assigned by the server."
+                          },
+                          "content_readonly": {
+                            "description": "Ignored if supplied; protection is assigned by the server."
                           }
                         }
                       }
