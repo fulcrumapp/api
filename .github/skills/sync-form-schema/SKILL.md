@@ -126,9 +126,6 @@ For each change identified:
 - **Removed properties**: Remove deprecated properties (flag with a comment in PR description if this is a breaking change).
 - **New form-level fields**: Add to `FormBody.properties`.
 
-Use `replace_string_in_file` or `multi_replace_string_in_file`. All schemas must stay inline
-in `rest-api.json` — **never use external `$ref` file paths**.
-
 ### Step 4 — Validate (MANDATORY)
 
 Per `AGENTS.md`, run ALL of these after any edit to `rest-api.json`:
@@ -151,8 +148,6 @@ count=$(grep -c "RAW_BODY" reference/rest-api.json || true)
 count=$(grep -cF '"./components/schemas' reference/rest-api.json || true)
 [ "$count" -eq 0 ] || exit 1
 ```
-
-Fix any errors before proceeding.
 
 ### Step 5 — Open PR
 
