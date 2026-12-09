@@ -149,8 +149,6 @@ count=$(grep -cF '"./components/schemas' reference/rest-api.json || true)
 [ "$count" -eq 0 ] || exit 1
 ```
 
-Fix any errors before proceeding.
-
 ### Step 5 — Open PR
 
 After validation passes, commit and open a PR:
