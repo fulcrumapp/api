@@ -5230,6 +5230,11 @@
             ],
             "description": "The type of the report template"
           },
+          "readonly": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Whether the report template's content is protected from updates. Authorized users can still change its status or delete it."
+          },
           "form_id": {
             "type": [
               "string",
@@ -15357,7 +15362,7 @@
       },
       "post": {
         "summary": "Create a report template",
-        "description": "",
+        "description": "The server ignores client-supplied protection fields. Creating a copy of a protected template produces an editable template.",
         "operationId": "create-report-template",
         "requestBody": {
           "content": {
@@ -15461,7 +15466,7 @@
       },
       "put": {
         "summary": "Update Report Template",
-        "description": "",
+        "description": "A protected report template permits a status-only update or a full update that leaves protected content unchanged. Attempts to change protected content are rejected with HTTP 403, including any status change in the same request. Client-supplied protection fields are ignored.",
         "operationId": "update-report-template",
         "parameters": [
           {
@@ -15478,7 +15483,42 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ReportTemplateRequest"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ReportTemplateRequest"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "report_template"
+                    ],
+                    "properties": {
+                      "report_template": {
+                        "type": "object",
+                        "description": "Update the status of a protected template without changing its content.",
+                        "additionalProperties": false,
+                        "required": [
+                          "status"
+                        ],
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "active",
+                              "inactive"
+                            ]
+                          },
+                          "readonly": {
+                            "description": "Ignored if supplied; protection is assigned by the server."
+                          },
+                          "content_readonly": {
+                            "description": "Ignored if supplied; protection is assigned by the server."
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -15503,6 +15543,9 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "Access denied, including attempts to change protected content on a read-only report template."
           },
           "422": {
             "description": "Unprocessable Entity – validation error"
