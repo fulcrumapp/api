@@ -110,7 +110,7 @@ Retrieve these files using a GitHub file-contents tool (preferred) or by downloa
 
 Compare the upstream source against `reference/rest-api.json`:
 
-1. **New element types**: Check if `data-elements.js` lists any `type` values not yet in the `FormElement.oneOf` array or the `FormBaseElement.properties.type.enum`.
+1. **New element types**: Compare `data-elements.js` types with the `oneOf`/`discriminator.mapping` entries in `FormElement` and `FormElementRequest`, and with `FormBaseElement.properties.type.enum`.
 2. **Changed element properties**: For each element type, compare properties in `form-v5.json` against the corresponding `Form*Element` schema. Look for new, removed, or renamed properties.
 3. **Form-level attributes**: Compare `form.js` attributes against `FormBody.properties`.
 4. **Status field changes**: Check if status field structure changed.
