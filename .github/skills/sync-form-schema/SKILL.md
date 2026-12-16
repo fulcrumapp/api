@@ -119,7 +119,7 @@ Compare the upstream source against `reference/rest-api.json`:
 
 For each change identified:
 
-- **New element type**: Create a new `Form{TypeName}Element` schema (allOf base + type-specific properties), add it to `FormElement.oneOf`, and add the type string to `FormBaseElement.properties.type.enum`.
+- **New element type**: Create `Form{TypeName}Element` (allOf base + type-specific properties; request variant if request/response shapes differ), wire matching `oneOf`/`discriminator.mapping` entries in `FormElement` and `FormElementRequest`, and extend `FormBaseElement.properties.type.enum`.
 - **Changed properties**: Update the relevant `Form*Element` schema properties.
 - **Removed properties**: Remove deprecated properties (flag with a comment in PR description if this is a breaking change).
 - **New form-level fields**: Add to `FormBody.properties`.
