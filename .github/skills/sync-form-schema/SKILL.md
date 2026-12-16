@@ -36,9 +36,7 @@ Use the schema names that actually exist in `reference/rest-api.json` today:
 | `StatusField` | Status field definition used by the current spec. Keep it aligned with the upstream status field shape. |
 | `StatusFieldChoice` | Status choice objects nested under status fields. Keep choice properties and enums aligned with upstream data. |
 
-When upstream element-specific attributes change, update the corresponding `Form*Element` schema
-and its reference in the `FormElement` union. Keep properties shared by all elements in
-`FormBaseElement`.
+When upstream element attributes change, update affected `Form*Element` schemas and request variants, plus their `oneOf`/`discriminator.mapping` entries in `FormElement` and `FormElementRequest`; keep properties shared by all elements in `FormBaseElement`.
 
 When syncing, treat the upstream fixture and element definitions as the source of truth for field
 names, required properties, enum values, and nested object shapes; then map those changes onto the
