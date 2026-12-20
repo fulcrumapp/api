@@ -15,7 +15,7 @@ next:
 
 The `INFERENCE` function performs on-device machine learning or generative AI inference using a specified model. It supports computer vision tasks (such as object detection) and generative text tasks (such as summarization, assistant chats, or text classification) directly on the mobile device.
 
-**THIS FUNCTION WORKS ON MOBILE DEVICES, BUT NOT IN THE WEB RECORD EDITOR**
+**Availability:** `INFERENCE` works on mobile devices. In the web record editor, it is available only in desktop Google Chrome—not in Microsoft Edge or other Chromium-based browsers, and not in mobile browsers.
 
 > ⚠️ **Device Resource & Battery Usage Warning**
 > On-device model inference is highly resource-intensive and will consume substantial battery and memory. Requirements scale directly with the size of the loaded model.
