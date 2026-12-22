@@ -12,6 +12,10 @@ next:
 ---
 The Query API provides read-only access to your Fulcrum forms, records, and other tables (repeatables, choice lists, members, media, etc.) by allowing you to execute standard SQL statements against the query endpoint. This endpoint queries your Fulcrum Organization's PostgreSQL database directly and can return results in a variety of standard formats, including CSV, JSON, GeoJSON, and Postgres.
 
+> 📘 Looking for the GraphQL Query API (Labs)?
+>
+> Fulcrum also provides a read-only [GraphQL Query API (Labs)](/reference/graphql-intro) at `/query/graphql` as a **Fulcrum Labs** preview with a membership-scoped dynamic schema, unified traversal across repeatables and linked records, typed spatial/attribute filtering, and runtime introspection.
+
 The Query API supports most standard PostgreSQL database functions, including many advanced spatial types supported by the PostGIS extension. Additionally, there are several Fulcrum-specific helper functions for formatting data and handling media attachments.
 
 Having the ability to execute SQL statements directly against the database provides a lot of additional functionality for interacting with your data. You can select which columns you want to return, alias the field names, customize record ordering, include aggregate functions or string concatenation, define specific where clauses, join tables, and much more. Using these basic building blocks, you can build up complex queries to return composite data to drive aggregation and analytics. This API enables real-time data analytics and integrating Fulcrum with a variety of Business Intelligence (BI) services and platforms, and enables the programmatic scripting of custom data exports.
