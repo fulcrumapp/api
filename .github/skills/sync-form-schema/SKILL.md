@@ -32,13 +32,11 @@ Use the schema names that actually exist in `reference/rest-api.json` today:
 
 | OpenAPI Schema | Maps From |
 |----------------|-----------|
-| `FormElement` | Primary form element schema. Keep its properties, enums, and required fields aligned with the upstream Fulcrum element model and fixture JSON. |
+| `FormElement` | Primary form element schema. |
 | `StatusField` | Status field definition used by the current spec. Keep it aligned with the upstream status field shape. |
 | `StatusFieldChoice` | Status choice objects nested under status fields. Keep choice properties and enums aligned with upstream data. |
 
-When upstream element-specific attributes change, update the corresponding `Form*Element` schema
-and its reference in the `FormElement` union. Keep properties shared by all elements in
-`FormBaseElement`.
+When upstream element attributes change, update affected `Form*Element` schemas and request variants, plus their `oneOf`/`discriminator.mapping` entries in `FormElement` and `FormElementRequest`; keep properties shared by all elements in `FormBaseElement`.
 
 When syncing, treat the upstream fixture and element definitions as the source of truth for field
 names, required properties, enum values, and nested object shapes; then map those changes onto the
@@ -112,7 +110,7 @@ Retrieve these files using a GitHub file-contents tool (preferred) or by downloa
 
 Compare the upstream source against `reference/rest-api.json`:
 
-1. **New element types**: Check if `data-elements.js` lists any `type` values not yet in the `FormElement.oneOf` array or the `FormBaseElement.properties.type.enum`.
+1. **New element types**: Compare `data-elements.js` types with the `oneOf`/`discriminator.mapping` entries in `FormElement` and `FormElementRequest`, and with `FormBaseElement.properties.type.enum`.
 2. **Changed element properties**: For each element type, compare properties in `form-v5.json` against the corresponding `Form*Element` schema. Look for new, removed, or renamed properties.
 3. **Form-level attributes**: Compare `form.js` attributes against `FormBody.properties`.
 4. **Status field changes**: Check if status field structure changed.
@@ -121,7 +119,7 @@ Compare the upstream source against `reference/rest-api.json`:
 
 For each change identified:
 
-- **New element type**: Create a new `Form{TypeName}Element` schema (allOf base + type-specific properties), add it to `FormElement.oneOf`, and add the type string to `FormBaseElement.properties.type.enum`.
+- **New element type**: Create `Form{TypeName}Element` (allOf base + type-specific properties; request variant if request/response shapes differ), wire matching `oneOf`/`discriminator.mapping` entries in `FormElement` and `FormElementRequest`, and extend `FormBaseElement.properties.type.enum`.
 - **Changed properties**: Update the relevant `Form*Element` schema properties.
 - **Removed properties**: Remove deprecated properties (flag with a comment in PR description if this is a breaking change).
 - **New form-level fields**: Add to `FormBody.properties`.
