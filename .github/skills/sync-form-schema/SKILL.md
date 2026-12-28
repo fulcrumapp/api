@@ -35,12 +35,6 @@ Use the schema names that actually exist in `reference/rest-api.json` today:
 | `FormElement` | Primary form element schema. |
 | `StatusField` | Status field definition used by the current spec. Keep it aligned with the upstream status field shape. |
 | `StatusFieldChoice` | Status choice objects nested under status fields. Keep choice properties and enums aligned with upstream data. |
-
-When upstream element attributes change, update affected `Form*Element` schemas and request variants, plus their `oneOf`/`discriminator.mapping` entries in `FormElement` and `FormElementRequest`; keep properties shared by all elements in `FormBaseElement`.
-
-When syncing, treat the upstream fixture and element definitions as the source of truth for field
-names, required properties, enum values, and nested object shapes; then map those changes onto the
-actual current OpenAPI schemas listed above.
 | `FormHyperlinkFieldElement` | `HyperlinkField` |
 | `FormCalculatedFieldElement` | `CalculatedField` — expression, display, default_values |
 | `FormRecordLinkFieldElement` | `RecordLinkField` — see the RecordLinkField exception below. Do not document `linked_form_id` or `allow_empty_records`. |
@@ -63,6 +57,12 @@ actual current OpenAPI schemas listed above.
 | `FormClassificationItem` | Hierarchical classification item (recursive) |
 | `FormYesNoOption` | Yes/No option shape |
 | `FormCalculatedDisplay` | Calculated field display style |
+
+When upstream element attributes change, update affected `Form*Element` schemas and request variants, plus their `oneOf`/`discriminator.mapping` entries in `FormElement` and `FormElementRequest`; keep properties shared by all elements in `FormBaseElement`.
+
+When syncing, treat the upstream fixture and element definitions as the source of truth for field
+names, required properties, enum values, and nested object shapes; then map those changes onto the
+actual current OpenAPI schemas listed above.
 
 Follow the canonical reviewer policy in `AGENTS.md` under "Review Against the Implemented API";
 this skill covers only sync-specific Rails behavior.
