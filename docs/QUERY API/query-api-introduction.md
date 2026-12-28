@@ -17,6 +17,10 @@ The Query API provides read-only access to your Fulcrum forms, records, and othe
 
 For the endpoint reference, supported functions, and request details, see the [Query API reference](https://docs.fulcrumapp.com/reference/query-intro).
 
+> 📘 Looking for GraphQL?
+>
+> Fulcrum also offers the [GraphQL Query API (Labs)](/docs/graphql-api-introduction) (`/query/graphql`) as a **Fulcrum Labs** preview, featuring a membership-scoped dynamic schema, single-request traversal across repeatables and linked records, typed spatial/attribute filtering, and runtime introspection for modern apps and AI agents.
+
 ### Use Cases
 
 - Reporting and analytics across apps, including joins between parent and repeatable tables

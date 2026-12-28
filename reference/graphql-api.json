@@ -1,0 +1,512 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Fulcrum GraphQL Query API (Labs)",
+    "version": "1.0.0",
+    "description": "Fulcrum Labs preview (not yet GA or officially supported; expect rough edges and potential breaking changes, and test outside production workflows). Read-only v1 GraphQL Query API for querying Fulcrum forms, records, repeatables, linked records, media, and system tables with a dynamically synthesized, membership-scoped schema. Send feedback to product@fulcrumapp.com."
+  },
+  "servers": [
+    {
+      "url": "https://api.fulcrumapp.com",
+      "description": "United States"
+    },
+    {
+      "url": "https://api.fulcrumapp-au.com",
+      "description": "Australia"
+    },
+    {
+      "url": "https://api.fulcrumapp-ca.com",
+      "description": "Canada"
+    },
+    {
+      "url": "https://api.fulcrumapp-eu.com",
+      "description": "European Union"
+    }
+  ],
+  "security": [
+    {
+      "ApiToken": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-ApiToken",
+        "description": "Organization API token. Query-string `?token=` credentials are rejected with 401 Unauthorized on GraphQL routes."
+      }
+    },
+    "headers": {
+      "X-RateLimit-Limit": {
+        "description": "Maximum number of Query API requests permitted in the current rate-limit window (default 5,000 per 10 minutes).",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "X-RateLimit-Remaining": {
+        "description": "Remaining requests available in the current rate-limit window.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "X-RateLimit-Reset": {
+        "description": "Unix timestamp (seconds) when the current rate-limit window resets.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "Retry-After": {
+        "description": "Number of seconds to wait before retrying after a 429 Too Many Requests response.",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "schemas": {
+      "GraphQLRequest": {
+        "type": "object",
+        "description": "Standard GraphQL-over-HTTP JSON request payload.",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "A read-only GraphQL query document (mutations and subscriptions are rejected with OPERATION_NOT_SUPPORTED).",
+            "examples": [
+              "query RecentForms($limit: Int) { forms(orderBy: [{ name: ASC }], limit: $limit) { form_id name status } formsAggregate { count } }"
+            ]
+          },
+          "variables": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "description": "Optional JSON object mapping GraphQL variable names to values.",
+            "examples": [
+              {
+                "limit": 10
+              }
+            ]
+          },
+          "operationName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name of the operation to execute when the GraphQL document defines multiple named operations.",
+            "examples": [
+              "RecentForms"
+            ]
+          }
+        }
+      },
+      "GraphQLErrorLocation": {
+        "type": "object",
+        "required": [
+          "line",
+          "column"
+        ],
+        "properties": {
+          "line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "GraphQLErrorExtensions": {
+        "type": "object",
+        "description": "Machine-readable error metadata.",
+        "additionalProperties": true,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Fulcrum or GraphQL error code (for example, GRAPHQL_VALIDATION_FAILED, OPERATION_NOT_SUPPORTED, DEPTH_LIMIT_EXCEEDED, COMPLEXITY_LIMIT_EXCEEDED, LIMIT_OUT_OF_RANGE, UNAUTHORIZED, FORBIDDEN, QueryTimeoutError)."
+          }
+        }
+      },
+      "GraphQLError": {
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Human-readable error description."
+          },
+          "locations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphQLErrorLocation"
+            },
+            "description": "Source positions in the GraphQL document associated with this error."
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Response field path where the error occurred."
+          },
+          "extensions": {
+            "$ref": "#/components/schemas/GraphQLErrorExtensions"
+          }
+        }
+      },
+      "GraphQLResponse": {
+        "type": "object",
+        "description": "Standard GraphQL execution result containing `data` and/or `errors`.",
+        "properties": {
+          "data": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "description": "Query result object matching the requested selection set, or `null` when an execution error occurs."
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GraphQLError"
+            },
+            "description": "Execution or partial errors returned alongside `data`."
+          }
+        }
+      },
+      "GraphQLErrorResponse": {
+        "type": "object",
+        "description": "GraphQL error envelope returned for syntax, validation, limit, authentication, or permission rejections.",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/components/schemas/GraphQLError"
+            }
+          }
+        }
+      },
+      "QueryServiceErrorBody": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "info"
+            ],
+            "properties": {
+              "code": {
+                "type": "integer",
+                "description": "Fulcrum account/service error code (for example `1007` when Query API is not enabled on the subscription, `1003` for expired trial, `1006` for suspended account, or `503` during maintenance)."
+              },
+              "info": {
+                "type": "string",
+                "description": "Human-readable explanation of the subscription or availability error."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/query/graphql": {
+      "post": {
+        "summary": "Execute a GraphQL Query (POST) — Labs",
+        "description": "**Fulcrum Labs preview** (open to try for feedback; not yet GA or officially supported; test outside production workflows). Execute a read-only GraphQL query against your organization's membership-scoped dynamic schema. Accepts either `application/json` (recommended) or raw `application/graphql` request bodies up to 1 MB. Credentials must be provided via the `X-ApiToken` header (query-string `?token=` and share tokens are rejected).",
+        "operationId": "graphql-post",
+        "parameters": [
+          {
+            "name": "variables",
+            "in": "query",
+            "required": false,
+            "description": "Optional JSON-encoded object of GraphQL variable values. Used when sending `Content-Type: application/graphql` or when omitted from a JSON request body.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "operationName",
+            "in": "query",
+            "required": false,
+            "description": "Optional GraphQL operation name. Used when sending `Content-Type: application/graphql` or when omitted from a JSON request body.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GraphQLRequest"
+              }
+            },
+            "application/graphql": {
+              "schema": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Raw UTF-8 GraphQL query document."
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "GraphQL query executed (includes introspection queries, data queries, or execution-time errors such as `QueryTimeoutError` inside `errors`).",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQLResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — missing/invalid parameters, GraphQL syntax error, schema validation failure, unsupported mutation/subscription, or exceeded depth/alias/limit/complexity guard.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQLErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — missing/invalid API token or forbidden `?token=` query-string credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQLErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Query API is not enabled on the organization subscription (code `1007`), trial expired (`1003`), or account suspended (`1006`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryServiceErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden — share tokens (view/report shares) are not permitted on the GraphQL API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQLErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests — per-user/organization Query API rate limit exceeded.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "examples": [
+                    "Rate limit exceeded, retry in 4m"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable — organization or platform is currently in offline maintenance mode.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryServiceErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Execute a GraphQL Query (GET) — Labs",
+        "description": "**Fulcrum Labs preview** (open to try for feedback; not yet GA or officially supported; test outside production workflows). Execute a read-only GraphQL query using URL query parameters. Best suited for short queries or introspection requests; prefer `POST /query/graphql` for larger documents or variables. Credentials must be provided via the `X-ApiToken` header (query-string `?token=` is rejected with `401 Unauthorized`).",
+        "operationId": "graphql-get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "description": "URL-encoded read-only GraphQL query document.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "variables",
+            "in": "query",
+            "required": false,
+            "description": "Optional URL-encoded JSON object of GraphQL variable values.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "operationName",
+            "in": "query",
+            "required": false,
+            "description": "Optional name of the operation to execute when the document contains multiple operations.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "GraphQL query executed (includes introspection queries, data queries, or execution-time errors inside `errors`).",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQLResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request — missing/invalid parameters, GraphQL syntax error, schema validation failure, unsupported mutation/subscription, or exceeded depth/alias/limit/complexity guard.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQLErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized — missing/invalid API token or forbidden `?token=` query-string credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQLErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required — Query API is not enabled on the organization subscription (code `1007`), trial expired (`1003`), or account suspended (`1006`).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryServiceErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden — share tokens (view/report shares) are not permitted on the GraphQL API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GraphQLErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests — per-user/organization Query API rate limit exceeded.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "$ref": "#/components/headers/X-RateLimit-Limit"
+              },
+              "X-RateLimit-Remaining": {
+                "$ref": "#/components/headers/X-RateLimit-Remaining"
+              },
+              "X-RateLimit-Reset": {
+                "$ref": "#/components/headers/X-RateLimit-Reset"
+              },
+              "Retry-After": {
+                "$ref": "#/components/headers/Retry-After"
+              }
+            },
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "examples": [
+                    "Rate limit exceeded, retry in 4m"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable — organization or platform is currently in offline maintenance mode.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QueryServiceErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
