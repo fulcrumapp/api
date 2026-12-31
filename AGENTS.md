@@ -85,7 +85,7 @@ Use this multi-tool validation approach after completing any changes:
 printf "=== VALIDATION REPORT ===\n\n" && \
 printf "1. File Size:\n" && wc -l reference/rest-api.json && \
 printf "\n2. JSON Syntax:\n" && node -e "const fs = require('fs'); try { JSON.parse(fs.readFileSync('reference/rest-api.json', 'utf-8')); console.log('✅ Valid JSON'); } catch(e) { console.log('❌ Invalid:', e.message); process.exit(1); }" && \
-printf "\n3. Internal Component References:\n" && grep -c '"#/components/schemas/' reference/rest-api.json && \
+printf "\n3. Internal Component References:\n" && node -e 'let count = 0; JSON.parse(require("fs").readFileSync("reference/rest-api.json", "utf8"), (key, value) => { if (key === "$ref" && typeof value === "string" && value.startsWith("#/components/schemas/")) count++; return value; }); console.log(count);' && \
 printf "\n4. External References (should be 0):\n" && (grep -c '"\./components/schemas' reference/rest-api.json 2>/dev/null || echo "0 - None found ✅") && \
 printf "\n5. RAW_BODY Check:\n" && (grep -c "RAW_BODY" reference/rest-api.json 2>/dev/null || echo "0 - None found ✅") && \
 printf "\n6. VS Code Errors:\n" && echo "Run get_errors() to check"
